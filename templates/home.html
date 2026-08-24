@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoodFlix</title>
+  <style>
+    body {
+      margin: 0;
+      background: #10101a;
+      color: #f7f4ff;
+      font: 16px Arial, sans-serif
+    }
+
+    nav,
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: bold
+    }
+
+    .logout {
+      float: right;
+      color: #ff8ca5
+    }
+
+    .hero {
+      max-width: 760px;
+      padding: 35px 0
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 8px 0
+    }
+
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 120px;
+      padding: 12px;
+      border: 1px solid #575167;
+      border-radius: 8px;
+      background: #1d1c2b;
+      color: white;
+      font: inherit
+    }
+
+    .find {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #ef476f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    .message {
+      padding: 10px;
+      border-radius: 7px;
+      margin: 15px 0
+    }
+
+    .error {
+      background: #522735
+    }
+
+    .success {
+      background: #1c4a37
+    }
+
+    .result {
+      color: #c5bed7
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px
+    }
+
+    .card {
+      overflow: hidden;
+      border-radius: 12px;
+      background: #1d1c2b
+    }
+
+    .card img,
+    .no-poster {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      background: #29273a
+    }
+
+    .no-poster {
+      display: grid;
+      place-items: center;
+      color: #bbb6c9
+    }
+
+    .info {
+      padding: 15px
+    }
+
+    .info h2 {
+      font-size: 18px;
+      margin: 0
+    }
+
+    .meta {
+      color: #ffd166
+    }
+
+    @media(max-width:600px) {
+      h1 {
+        font-size: 32px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav><span class="brand">🎬 MoodFlix</span><a class="logout" href="{{ url_for('logout') }}">Logout</a></nav>
+  <main>
+    <section class="hero">
+      <p>Welcome, {{ name }}</p>
+      <h1>How are you feeling today?</h1>
+      <p>Describe your mood in your own words. MoodFlix will choose movies that match.</p>
+      <form method="post" action="{{ url_for('home') }}"><input type="hidden" name="name" value="{{ name }}"><textarea
+          id="mood_text" name="mood_text" required
+          placeholder="Example: I had a difficult day and want a comforting movie that will make me laugh.">{{ mood_text }}</textarea><button
+          class="find" type="submit">Find My Movies</button></form>
+    </section>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div
+      class="message {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    {% if genre %}<p class="result">Mood: <b>{{ mood|title }}</b> · Genre: <b>{{ genre|title }}</b></p>{% endif %}
+    <section class="grid">{% for movie in movies %}<article class="card">{% if movie.Poster and movie.Poster != 'N/A'
+        %}<img src="{{ movie.Poster }}" alt="{{ movie.Title }} poster">{% else %}<div class="no-poster">No poster
+          available</div>{% endif %}<div class="info">
+          <h2>{{ movie.Title }}</h2>
+          <p class="meta">⭐ {{ movie.imdbRating if movie.imdbRating != 'N/A' else 'Not rated' }} · {{ movie.Year }}</p>
+          <p>{{ movie.Plot if movie.Plot != 'N/A' else 'No overview available.' }}</p>
+        </div>
+      </article>{% endfor %}</section>
+    <p class="result">Movie information provided by OMDb.</p>
+  </main>
+</body>
+
+</html>

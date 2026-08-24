@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | MoodFlix</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #10101a;
+      color: #f7f4ff;
+      font: 16px Arial, sans-serif
+    }
+
+    .box {
+      width: min(420px, 90%);
+      padding: 30px;
+      border-radius: 15px;
+      background: #1d1c2b
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: bold
+    }
+
+    h1 {
+      margin-bottom: 8px
+    }
+
+    p {
+      color: #bbb6c9
+    }
+
+    label {
+      display: block;
+      margin-top: 16px
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 12px;
+      border: 1px solid #575167;
+      border-radius: 8px;
+      background: #11111c;
+      color: white
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #ef476f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer
+    }
+
+    .message {
+      padding: 10px;
+      border-radius: 7px;
+      margin: 15px 0
+    }
+
+    .error {
+      background: #522735
+    }
+
+    .success {
+      background: #1c4a37
+    }
+
+    a {
+      color: #ff8ca5
+    }
+  </style>
+</head>
+
+<body>
+  <main class="box">
+    <div class="brand">🎬 MoodFlix</div>
+    <h1>Welcome back</h1>
+    <p>Log in and choose a movie for your mood.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div
+      class="message {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    <form method="post"><label>Email<input type="email" name="email" required></label><label>Password<input
+          type="password" name="password" required></label><button>Login</button></form>
+    <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </main>
+</body>
+
+</html>
